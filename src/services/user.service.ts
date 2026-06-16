@@ -1,12 +1,11 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable, signal, computed } from '@angular/core';
 import { Observable } from 'rxjs';
+import { MockDataService } from './mock-data.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
-  private apiUrl = 'http://localhost:3000/users';
   private readonly authKey = 'isLoggedIn';
   private readonly userKey = 'currentUser';
 
@@ -16,7 +15,7 @@ export class UserService {
   userRole = computed(() => this.currentUser()?.role || 'guest');
   isAdmin = computed(() => this.userRole() === 'admin');
 
-  constructor(private http: HttpClient) {}
+  constructor(private mockData: MockDataService) {}
 
   private getUserFromStorage(): any | null {
     const userJson = localStorage.getItem(this.userKey);
@@ -24,11 +23,11 @@ export class UserService {
   }
 
   registerUser(user: any): Observable<any> {
-    return this.http.post(this.apiUrl, { ...user, role: 'user' });
+    return this.mockData.createUser({ ...user, role: 'user' });
   }
 
   getAllUsers(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+    return this.mockData.getAllUsers();
   }
 
   setLoggedIn(user: any): void {
@@ -45,15 +44,15 @@ export class UserService {
 
   // Favorites Logic
   getFavorites(userId: string): Observable<any[]> {
-    return this.http.get<any[]>(`http://localhost:3000/favorites?userId=${userId}`);
+    return this.mockData.getFavorites(userId);
   }
 
   addFavorite(userId: string, productId: string): Observable<any> {
-    return this.http.post('http://localhost:3000/favorites', { userId, productId });
+    return this.mockData.addFavorite(userId, productId);
   }
 
   removeFavorite(favId: string): Observable<any> {
-    return this.http.delete(`http://localhost:3000/favorites/${favId}`);
+    return this.mockData.removeFavorite(favId);
   }
 
   // Compatibility method for existing AuthGuard

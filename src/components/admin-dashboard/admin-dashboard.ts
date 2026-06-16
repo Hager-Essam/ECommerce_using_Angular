@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { MockDataService } from '../../services/mock-data.service';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -150,7 +150,7 @@ import { Router, RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AdminDashboardComponent implements OnInit {
-  private http = inject(HttpClient);
+  private mockData = inject(MockDataService);
   private router = inject(Router);
 
   products = signal<any[]>([]);
@@ -161,7 +161,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   refreshProducts() {
-    this.http.get<any[]>('http://localhost:3000/products').subscribe(data => {
+    this.mockData.getAllProducts().subscribe(data => {
       this.products.set(data);
       const uniqueCats = [...new Set(data.map(p => p.category))];
       this.categories.set(uniqueCats);
@@ -170,7 +170,7 @@ export class AdminDashboardComponent implements OnInit {
 
   deleteProduct(id: string) {
     if (confirm('Are you sure you want to delete this premium product?')) {
-      this.http.delete(`http://localhost:3000/products/${id}`).subscribe(() => {
+      this.mockData.deleteProduct(id).subscribe(() => {
         this.products.update(prev => prev.filter(p => p.id !== id));
       });
     }

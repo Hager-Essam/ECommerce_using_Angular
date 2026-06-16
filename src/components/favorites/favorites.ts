@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { UserService } from '../../services/user.service';
+import { MockDataService } from '../../services/mock-data.service';
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 
 @Component({
@@ -136,7 +136,7 @@ import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FavoritesComponent implements OnInit {
-  private http = inject(HttpClient);
+  private mockData = inject(MockDataService);
   private userService = inject(UserService);
 
   favoriteProducts = signal<any[]>([]);
@@ -149,11 +149,11 @@ export class FavoritesComponent implements OnInit {
     const user = this.userService.currentUser();
     if (!user) return;
 
-    this.http.get<any[]>(`http://localhost:3000/favorites?userId=${user.id}`).pipe(
+    this.mockData.getFavorites(user.id).pipe(
       switchMap(favs => {
         if (favs.length === 0) return of([]);
         const obs = favs.map(f => 
-          this.http.get<any>(`http://localhost:3000/products/${f.productId}`).pipe(
+          this.mockData.getProductById(f.productId).pipe(
             map(p => ({ ...p, favId: f.id })),
             catchError(() => of(null))
           )
@@ -166,7 +166,7 @@ export class FavoritesComponent implements OnInit {
   }
 
   removeFavorite(favId: string) {
-    this.http.delete(`http://localhost:3000/favorites/${favId}`).subscribe(() => {
+    this.mockData.removeFavorite(favId).subscribe(() => {
       this.favoriteProducts.update(prev => prev.filter(p => p.favId !== favId));
     });
   }

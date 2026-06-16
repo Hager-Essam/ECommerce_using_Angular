@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { StaticData } from '../../services/product';
 import { UserService } from '../../services/user.service';
-import { HttpClient } from '@angular/common/http';
+import { MockDataService } from '../../services/mock-data.service';
 import { ToastService } from '../../services/toast.service';
 import { CartService, CartItem } from '../../services/cart.service';
 import { forkJoin } from 'rxjs';
@@ -143,7 +143,7 @@ export class CheckoutComponent {
   private router = inject(Router);
   private productService = inject(StaticData);
   private userService = inject(UserService);
-  private http = inject(HttpClient);
+  private mockData = inject(MockDataService);
   private toastService = inject(ToastService);
   private cartService = inject(CartService);
 
@@ -199,7 +199,7 @@ export class CheckoutComponent {
           }))
         };
 
-        this.http.post('http://localhost:3000/orders', newOrder).subscribe({
+        this.mockData.createOrder(newOrder).subscribe({
           next: () => {
             this.cartService.clearCart();
             this.toastService.show('Great news! Your order is on its way.', 'success');

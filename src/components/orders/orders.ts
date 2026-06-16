@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { UserService } from '../../services/user.service';
+import { MockDataService } from '../../services/mock-data.service';
 
 @Component({
   selector: 'app-orders',
@@ -136,7 +136,7 @@ import { UserService } from '../../services/user.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OrdersComponent implements OnInit {
-  private http = inject(HttpClient);
+  private mockData = inject(MockDataService);
   private userService = inject(UserService);
   
   orders = signal<any[]>([]);
@@ -144,7 +144,7 @@ export class OrdersComponent implements OnInit {
   ngOnInit() {
     const user = this.userService.currentUser();
     if (user) {
-      this.http.get<any[]>(`http://localhost:3000/orders?userId=${user.id}`)
+      this.mockData.getOrders(user.id)
         .subscribe(data => this.orders.set(data));
     }
   }

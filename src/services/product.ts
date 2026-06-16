@@ -1,51 +1,46 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { MockDataService } from './mock-data.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StaticData {
   
-  private apiUrl = 'http://localhost:3000/products';
-
-  constructor(private http: HttpClient) {}
+  constructor(private mockData: MockDataService) {}
 
   
   getAllPrds(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+    return this.mockData.getAllProducts();
   }
 
   
   getPrdByid(id: string | number): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/${id}`);
+    return this.mockData.getProductById(id);
   }
 
 
   deletePrdByid(pid: string | number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${pid}`);
+    return this.mockData.deleteProduct(pid);
   }
 
 
   filteredPrds(catName: string): Observable<any[]> {
-    if (catName === 'all' || catName === '') {
-      return this.http.get<any[]>(this.apiUrl);
-    }
-    return this.http.get<any[]>(`${this.apiUrl}?category=${catName}`);
+    return this.mockData.getProductsByCategory(catName);
   }
 
  
   createPrd(prd: any): Observable<any> {
     prd.quantity = 0;
-    return this.http.post(this.apiUrl, prd);
+    return this.mockData.createProduct(prd);
   }
 
  
   editPrd(id: string | number, prdd: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}`, prdd);
+    return this.mockData.updateProduct(id, prdd);
   }
 
-updateProductStock(id: number | string, updatedProduct: any): Observable<any> {
-  return this.http.put(`${this.apiUrl}/${id}`, updatedProduct);
-}
+  updateProductStock(id: number | string, updatedProduct: any): Observable<any> {
+    return this.mockData.updateProduct(id, updatedProduct);
+  }
 }
