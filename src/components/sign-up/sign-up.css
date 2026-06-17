@@ -74,6 +74,18 @@ label {
   font-weight: 500;
 }
 
+.info-msg {
+  display: block;
+  background-color: #e7f5ff;
+  color: #1971c2;
+  border: 1px solid #a5d8ff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
 
 .gender-radio-group label {
   color: #495057;

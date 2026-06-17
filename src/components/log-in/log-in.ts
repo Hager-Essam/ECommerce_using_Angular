@@ -14,6 +14,7 @@ import { UserService } from '../../services/user.service';
 export class LogInComponent {
   loginData = { email: '', password: '' };
   errorMessage: string = '';
+  isLoading: boolean = false;
 
   constructor(
     private userService: UserService,
@@ -22,22 +23,30 @@ export class LogInComponent {
 
   onLogin() {
     this.errorMessage = '';
+    this.isLoading = true;
 
-    this.userService.getAllUsers().subscribe({
-      next: (users: any[]) => {
-        const userExists = users.find(
-          (u) => u.email === this.loginData.email && u.password === this.loginData.password,
-        );
-
-        if (userExists) {
-          this.userService.setLoggedIn(userExists);
-          this.router.navigate(['/products']);
+    this.userService.login(this.loginData.email, this.loginData.password).subscribe({
+      next: (response) => {
+        this.isLoading = false;
+        if (response.success) {
+          // Token and user are already stored by the service
+          const user = this.userService.currentUser();
+          
+          // Redirect based on user role
+          if (user?.role === 'admin') {
+            this.router.navigate(['/admin']);
+          } else if (user?.role === 'seller') {
+            this.router.navigate(['/seller']);
+          } else {
+            this.router.navigate(['/products']);
+          }
         } else {
-          this.errorMessage = 'Invalid email or password! ';
+          this.errorMessage = response.error || 'Invalid email or password!';
         }
       },
-      error: (err: any) => {
-        this.errorMessage = 'Something went wrong. Please try again later! ';
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.error || 'Invalid email or password. Please try again!';
       },
     });
   }

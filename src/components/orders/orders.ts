@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../services/user.service';
-import { MockDataService } from '../../services/mock-data.service';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-orders',
@@ -18,18 +18,19 @@ import { MockDataService } from '../../services/mock-data.service';
         <table class="premium-table">
           <thead>
             <tr>
-              <th>Order ID</th>
+              <th>Order Number</th>
               <th>Date</th>
               <th>Products</th>
               <th>Total Amount</th>
+              <th>Payment</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody>
             @for (order of orders(); track order.id) {
               <tr>
-                <td class="font-bold">#{{ order.id }}</td>
-                <td>{{ order.date | date:'mediumDate' }}</td>
+                <td class="font-bold">#{{ order.orderNumber || order.id }}</td>
+                <td>{{ order.createdAt | date:'mediumDate' }}</td>
                 <td>
                   <ul class="product-list">
                     @for (item of order.items; track item.productId) {
@@ -39,6 +40,11 @@ import { MockDataService } from '../../services/mock-data.service';
                 </td>
                 <td class="amount">\${{ order.totalAmount }}</td>
                 <td>
+                  <span class="payment-badge" [class]="order.paymentStatus">
+                    {{ order.paymentStatus || 'pending' }}
+                  </span>
+                </td>
+                <td>
                   <span class="status-badge" [class]="order.status.toLowerCase()">
                     {{ order.status }}
                   </span>
@@ -46,7 +52,7 @@ import { MockDataService } from '../../services/mock-data.service';
               </tr>
             } @empty {
               <tr>
-                <td colspan="5" class="empty-state">No orders found. Start shopping!</td>
+                <td colspan="6" class="empty-state">No orders found. Start shopping!</td>
               </tr>
             }
           </tbody>
@@ -109,16 +115,23 @@ import { MockDataService } from '../../services/mock-data.service';
       color: #0f172a;
     }
 
-    .status-badge {
+    .status-badge, .payment-badge {
       padding: 0.4rem 1rem;
       border-radius: 20px;
       font-size: 0.85rem;
       font-weight: 500;
+      text-transform: capitalize;
     }
 
     .status-badge.delivered { background: #dcfce7; color: #166534; }
     .status-badge.pending { background: #fef9c3; color: #854d0e; }
-    .status-badge.shipped { background: #dbeafe; color: #1e40af; }
+    .status-badge.processing { background: #dbeafe; color: #1e40af; }
+    .status-badge.shipped { background: #e0e7ff; color: #4338ca; }
+    .status-badge.cancelled { background: #fee2e2; color: #991b1b; }
+
+    .payment-badge.paid { background: #dcfce7; color: #166534; }
+    .payment-badge.pending { background: #fef9c3; color: #854d0e; }
+    .payment-badge.refunded { background: #fee2e2; color: #991b1b; }
 
     .product-list {
       margin: 0;
@@ -136,7 +149,7 @@ import { MockDataService } from '../../services/mock-data.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OrdersComponent implements OnInit {
-  private mockData = inject(MockDataService);
+  private api = inject(ApiService);
   private userService = inject(UserService);
   
   orders = signal<any[]>([]);
@@ -144,8 +157,14 @@ export class OrdersComponent implements OnInit {
   ngOnInit() {
     const user = this.userService.currentUser();
     if (user) {
-      this.mockData.getOrders(user.id)
-        .subscribe(data => this.orders.set(data));
+      this.api.getUserOrders(user.id).subscribe({
+        next: (response) => {
+          this.orders.set(response.orders || response);
+        },
+        error: (err) => {
+          console.error('Error loading orders:', err);
+        }
+      });
     }
   }
 }

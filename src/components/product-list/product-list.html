@@ -1,6 +1,11 @@
 <div class="market-container">
   <div class="market-header">
     <h2 class="market-title">Products Market</h2>
+    @if (isSellerOrAdmin()) {
+      <a routerLink="/products/add" class="add-product-btn">
+        ＋ Add New Product
+      </a>
+    }
   </div>
 
   <div class="total-price-box">

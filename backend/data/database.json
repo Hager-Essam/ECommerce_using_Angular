@@ -1,0 +1,498 @@
+{
+  "users": [
+    {
+      "id": "5ef0191a-d6ca-424c-97e5-ec4adbbf2b8b",
+      "email": "admin@skystore.com",
+      "password": "$2a$10$TF6qfW2Wz3hrbuZsjEen0OZpqhRVFzpKZZK5Tb48tQ3UYGmpqyjJi",
+      "fullName": "Admin User",
+      "role": "admin",
+      "phone": "+1234567890",
+      "address": {
+        "street": "123 Admin St",
+        "city": "New York",
+        "state": "NY",
+        "zip": "10001",
+        "country": "USA"
+      },
+      "createdAt": "2026-06-16T15:30:15.853Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z",
+      "isActive": true
+    },
+    {
+      "id": "a536f66f-04f7-4547-b0c9-77d1d9ec7150",
+      "email": "user@skystore.com",
+      "password": "$2a$10$hFHiItYWUnv49kYeiB9gpuayYwLoE.UD051EwE0bAd0lEaveShrw2",
+      "fullName": "John Customer",
+      "role": "customer",
+      "phone": "+1234567891",
+      "address": {
+        "street": "456 Customer Ave",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zip": "90001",
+        "country": "USA"
+      },
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z",
+      "isActive": true
+    },
+    {
+      "id": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "email": "seller@skystore.com",
+      "password": "$2a$10$Tw3FS35ScS08DPlE.5eaGe4bjLnYpMypsYehTD3qy06U4/xt0iSTe",
+      "fullName": "Jane Seller",
+      "role": "seller",
+      "phone": "+1234567892",
+      "address": {
+        "street": "789 Seller Blvd",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60007",
+        "country": "USA"
+      },
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z",
+      "isActive": true
+    },
+    {
+      "id": "2adc0a02-bced-4725-b98c-b69a9a55077a",
+      "email": "hageressam23720@gmail.com",
+      "password": "$2a$10$MqJZ31fAXwEvMdhZ9NOnA.xX.3XbkQmE/e9ErwI275l7yvBngJE2a",
+      "fullName": "Hage",
+      "role": "customer",
+      "phone": null,
+      "address": "Minya, Egypt",
+      "createdAt": "2026-06-16T17:03:51.877Z",
+      "updatedAt": "2026-06-16T17:03:51.877Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:03:56.082Z"
+    },
+    {
+      "id": "b812b01a-864a-4bf9-b98d-4b7818b5db4b",
+      "email": "hageressam22720@gmail.com",
+      "password": "$2a$10$DDyTXmH7UJAtjDK/DaUrI.EiWmziJ2D.9NescxAnsi3zULGiBm8SG",
+      "fullName": "Hage",
+      "role": "admin",
+      "phone": null,
+      "address": "Minya, Egypt",
+      "createdAt": "2026-06-16T17:12:40.909Z",
+      "updatedAt": "2026-06-16T17:12:40.909Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:12:44.025Z"
+    },
+    {
+      "id": "9956275f-9bf2-4dc8-9b26-9bac0819c996",
+      "email": "hageressam24720@gmail.com",
+      "password": "$2a$10$3D5GkB40NuIkUWcRKw4uje8WZmpZGHrrMYBTVF3P2J57oKK96NGR.",
+      "fullName": "Hage",
+      "role": "seller",
+      "phone": null,
+      "address": "Minya, Egypt",
+      "createdAt": "2026-06-16T17:15:15.453Z",
+      "updatedAt": "2026-06-16T17:15:15.453Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:16:09.856Z"
+    },
+    {
+      "id": "7c6ddf80-439f-4b5d-b5c9-268fa71cd821",
+      "email": "hageressam2473420@gmail.com",
+      "password": "$2a$10$JS3ffsWFVH4n9ryPRnzaq.QNwo9oFaGBYrnX0KeAG.ofWAXOfRmPu",
+      "fullName": "Hage",
+      "role": "seller",
+      "phone": null,
+      "address": "Minya, Egypt",
+      "createdAt": "2026-06-16T17:16:08.313Z",
+      "updatedAt": "2026-06-16T17:16:08.313Z",
+      "isActive": true
+    },
+    {
+      "id": "49fd1d6a-c13b-49b3-928a-69a070b176c3",
+      "email": "hageressam222@gmail.com",
+      "password": "$2a$10$FmlCMxX/J7j.KzrswjB6aeCE/momS6K2.frhRloo/kfjWwMxz.M2C",
+      "fullName": "Hage",
+      "role": "customer",
+      "phone": null,
+      "address": "Minya, Egypt",
+      "createdAt": "2026-06-16T17:16:38.519Z",
+      "updatedAt": "2026-06-16T17:16:38.519Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:21:33.266Z"
+    },
+    {
+      "id": "be8a5f5c-9b12-424b-88ae-077bda90c177",
+      "email": "hagergogo2372@gmail.com",
+      "password": "$2a$10$rcCEBwaGv81ndmSoWUYMKODXGoAxP79Dw3FbTihOnU8NjlhnSrw5S",
+      "fullName": "Hager",
+      "role": "customer",
+      "phone": null,
+      "address": "asdfa, asfds",
+      "createdAt": "2026-06-16T17:22:03.775Z",
+      "updatedAt": "2026-06-16T17:22:03.775Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:22:06.808Z"
+    },
+    {
+      "id": "cba8e495-a983-4f8f-9310-420e0d6515ea",
+      "email": "seller@gmail.com",
+      "password": "$2a$10$SeY4sfBng1.sE6fB/p5ytue22GDuH8rAd.CQDdjqCszwSE7FlJ0pe",
+      "fullName": "Hager",
+      "role": "seller",
+      "phone": null,
+      "address": "asdfa, asfds",
+      "createdAt": "2026-06-16T17:22:52.709Z",
+      "updatedAt": "2026-06-16T17:22:52.709Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:23:02.857Z"
+    },
+    {
+      "id": "61dfd64a-9c6b-4c63-aa2f-5601faea9648",
+      "email": "admin@gmail.com",
+      "password": "$2a$10$ei/Uaqfpp0fU/fs7Z9A8/uczdj0SrOAYdP8UKag05lEKP6QblXLsG",
+      "fullName": "Hager",
+      "role": "admin",
+      "phone": null,
+      "address": "asdfa, asfds",
+      "createdAt": "2026-06-16T17:24:10.770Z",
+      "updatedAt": "2026-06-16T17:24:10.770Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:24:17.800Z"
+    },
+    {
+      "id": "d5eef7be-47b6-4af2-bd44-8372785905a8",
+      "email": "seller2@gmail.com",
+      "password": "$2a$10$frvrjHPw6r.n4hPlORk08eMyqJKn/rQ8.cJFn9Pr.x8zkgUQxB/9.",
+      "fullName": "Hager",
+      "role": "seller",
+      "phone": null,
+      "address": "asdfa, asfds",
+      "createdAt": "2026-06-16T17:57:11.527Z",
+      "updatedAt": "2026-06-16T17:57:11.527Z",
+      "isActive": true,
+      "lastLogin": "2026-06-16T17:57:15.965Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "b2629e5c-4340-4092-8ee1-283b28e603be",
+      "title": "Essence Mascara Lash Princess",
+      "description": "The Essence Mascara Lash Princess Volume Mascara features a unique sculpted fiber brush that provides dramatic volume and length.",
+      "price": 9.99,
+      "stock": 49,
+      "category": "beauty",
+      "thumbnail": "https://cdn.dummyjson.com/products/images/beauty/Essence%20Mascara%20Lash%20Princess/thumbnail.png",
+      "images": [
+        "https://cdn.dummyjson.com/products/images/beauty/Essence%20Mascara%20Lash%20Princess/1.png"
+      ],
+      "sellerId": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "sellerName": "Jane Seller",
+      "quantity": 0,
+      "rating": 4.5,
+      "reviewCount": 120,
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T17:15:45.315Z",
+      "isActive": true
+    },
+    {
+      "id": "ccbc4176-c211-47a5-bda7-db5d4b8f2920",
+      "title": "RED LIPSTICK",
+      "description": "Long-lasting matte finish lipstick in vibrant red color. Perfect for any occasion.",
+      "price": 12.99,
+      "stock": 30,
+      "category": "beauty",
+      "thumbnail": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&auto=format&fit=crop",
+      "images": [],
+      "sellerId": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "sellerName": "Jane Seller",
+      "quantity": 0,
+      "rating": 4.8,
+      "reviewCount": 89,
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T17:13:16.869Z",
+      "isActive": true
+    },
+    {
+      "id": "2563aec9-8970-4648-89f3-0c68dbeb3ed9",
+      "title": "Powder Canister",
+      "description": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine.",
+      "price": 14.99,
+      "stock": 25,
+      "category": "beauty",
+      "thumbnail": "https://cdn.dummyjson.com/products/images/furniture/Annibale%20Colombo%20Bed/thumbnail.png",
+      "images": [],
+      "sellerId": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "sellerName": "Jane Seller",
+      "quantity": 0,
+      "rating": 4.2,
+      "reviewCount": 56,
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z",
+      "isActive": true
+    },
+    {
+      "id": "39353dd8-3819-45db-9923-fceadf50dc88",
+      "title": "Gucci Bloom Luxury Perfume",
+      "description": "A rich and sophisticated fragrance with floral notes of jasmine, tuberose, and Rangoon creeper.",
+      "price": 120,
+      "stock": 20,
+      "category": "fragrance",
+      "thumbnail": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&auto=format&fit=crop",
+      "images": [],
+      "sellerId": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "sellerName": "Jane Seller",
+      "quantity": 0,
+      "rating": 4.7,
+      "reviewCount": 178,
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z",
+      "isActive": true
+    },
+    {
+      "id": "f239efa8-6c57-4820-a59f-6de355ce2b7b",
+      "title": "Diamond Necklace",
+      "description": "Stunning sterling silver necklace with crystal pendant. Perfect gift for loved ones.",
+      "price": 89.99,
+      "stock": 10,
+      "category": "jewelry",
+      "thumbnail": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&auto=format&fit=crop",
+      "images": [],
+      "sellerId": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "sellerName": "Jane Seller",
+      "quantity": 0,
+      "rating": 4.6,
+      "reviewCount": 145,
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z",
+      "isActive": true
+    },
+    {
+      "id": "1f345c48-6ed5-466b-b1c0-898b36930d79",
+      "title": "Chanel No. 5 Perfume",
+      "description": "Classic and timeless fragrance for women. An iconic scent that never goes out of style.",
+      "price": 135,
+      "stock": 14,
+      "category": "fragrance",
+      "thumbnail": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500&auto=format&fit=crop",
+      "images": [],
+      "sellerId": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "sellerName": "Jane Seller",
+      "quantity": 0,
+      "rating": 4.9,
+      "reviewCount": 312,
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T17:04:26.748Z",
+      "isActive": true
+    },
+    {
+      "id": "d39d3133-9394-4118-a825-c3c0a57b6f28",
+      "title": "Eye Shadow Palette - 12 Colors",
+      "description": "12-color eye shadow palette with matte and shimmer finishes. Highly pigmented and long-lasting.",
+      "price": 24.99,
+      "stock": 40,
+      "category": "beauty",
+      "thumbnail": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500&auto=format&fit=crop",
+      "images": [],
+      "sellerId": "fd7a64cb-a725-4506-bf11-bab4ffe71ab2",
+      "sellerName": "Jane Seller",
+      "quantity": 0,
+      "rating": 4.4,
+      "reviewCount": 203,
+      "createdAt": "2026-06-16T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z",
+      "isActive": true
+    },
+    {
+      "id": "67a729e5-6150-45bd-96d5-3ba1ea99d210",
+      "title": "New Product",
+      "description": "This is the first Product",
+      "price": 123,
+      "stock": 12,
+      "category": "fragrances",
+      "thumbnail": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&auto=format&fit=crop",
+      "images": [],
+      "sellerId": "61dfd64a-9c6b-4c63-aa2f-5601faea9648",
+      "sellerName": "Unknown Seller",
+      "quantity": 0,
+      "rating": 0,
+      "reviewCount": 0,
+      "createdAt": "2026-06-16T17:24:51.026Z",
+      "updatedAt": "2026-06-16T17:24:51.026Z",
+      "isActive": true
+    },
+    {
+      "id": "21b9e37a-cce2-466f-8ca8-768b850b216f",
+      "title": "sofa",
+      "description": "This is sofa",
+      "price": 1000,
+      "stock": 12,
+      "category": "electronics",
+      "thumbnail": "https://www.bing.com/images/search?view=detailV2&ccid=GiW65xnd&id=F8CC2296528962AF391FC3CC02EBD81B9CC9E2FD&thid=OIP.GiW65xndiFifed1JXaIjUAHaDf&mediaurl=https%3a%2f%2fwww.pngmart.com%2ffiles%2f7%2fSleeper-Sofa-Transparent-Images-PNG.png&cdnurl=https%3a%2f%2fthf.bing.com%2fth%2fid%2fR.1a25bae719dd88589f79dd495da22350%3frik%3d%252feLJnBvY6wLMww%26pid%3dImgRaw%26r%3d0&exph=1614&expw=3420&q=sofaimage&mode=overlay&FORM=IQFRBA&ck=0DBFDF28D1E85796ECFB7B773F0CEBCE&selectedIndex=0&idpp=serp",
+      "images": [],
+      "sellerId": "d5eef7be-47b6-4af2-bd44-8372785905a8",
+      "sellerName": "Unknown Seller",
+      "quantity": 0,
+      "rating": 0,
+      "reviewCount": 0,
+      "createdAt": "2026-06-16T17:57:49.848Z",
+      "updatedAt": "2026-06-16T17:59:26.150Z",
+      "isActive": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "06aeacab-d8ce-47f6-bd35-1c7c55bcad4f",
+      "orderNumber": "ORD-1781623815854-ABC12",
+      "userId": "a536f66f-04f7-4547-b0c9-77d1d9ec7150",
+      "items": [
+        {
+          "productId": "b2629e5c-4340-4092-8ee1-283b28e603be",
+          "title": "Essence Mascara Lash Princess",
+          "price": 9.99,
+          "quantity": 1
+        },
+        {
+          "productId": "39353dd8-3819-45db-9923-fceadf50dc88",
+          "title": "Gucci Bloom Luxury Perfume",
+          "price": 120,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 129.99,
+      "shippingAddress": {
+        "street": "456 Customer Ave",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zip": "90001",
+        "country": "USA"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "notes": "",
+      "createdAt": "2026-06-09T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z"
+    },
+    {
+      "id": "b2250b55-0950-43d1-acbf-db682cc9504f",
+      "orderNumber": "ORD-1781623815854-DEF34",
+      "userId": "a536f66f-04f7-4547-b0c9-77d1d9ec7150",
+      "items": [
+        {
+          "productId": "20b3298c-0901-4866-83cd-4b86af945371",
+          "title": "Elegant Gold Earrings",
+          "price": 69.99,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 69.99,
+      "shippingAddress": {
+        "street": "456 Customer Ave",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zip": "90001",
+        "country": "USA"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "notes": "",
+      "createdAt": "2026-06-13T15:30:15.854Z",
+      "updatedAt": "2026-06-16T15:30:15.854Z"
+    },
+    {
+      "id": "9fc8fbee-b015-4719-b49e-7624dabc83a5",
+      "orderNumber": "ORD-1781629466749-QAIQG",
+      "userId": "2adc0a02-bced-4725-b98c-b69a9a55077a",
+      "items": [
+        {
+          "productId": "1f345c48-6ed5-466b-b1c0-898b36930d79",
+          "title": "Chanel No. 5 Perfume",
+          "price": 135,
+          "quantity": 4
+        }
+      ],
+      "totalAmount": 540,
+      "shippingAddress": {
+        "street": "Minya, Egypt",
+        "city": "New York",
+        "state": "NY",
+        "zip": "10001",
+        "country": "USA"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "pending",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-06-16T17:04:26.749Z",
+      "updatedAt": "2026-06-16T17:04:26.749Z"
+    },
+    {
+      "id": "fe8e10a0-cfc0-4a55-b13c-22c9576e6ae1",
+      "orderNumber": "ORD-1781630145317-L5NH6",
+      "userId": "9956275f-9bf2-4dc8-9b26-9bac0819c996",
+      "items": [
+        {
+          "productId": "b2629e5c-4340-4092-8ee1-283b28e603be",
+          "title": "Essence Mascara Lash Princess",
+          "price": 9.99,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 9.99,
+      "shippingAddress": {
+        "street": "Minya, Egypt",
+        "city": "New York",
+        "state": "NY",
+        "zip": "10001",
+        "country": "USA"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "pending",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-06-16T17:15:45.317Z",
+      "updatedAt": "2026-06-16T17:15:45.317Z"
+    }
+  ],
+  "favorites": [
+    {
+      "id": "ea8937dd-256a-4430-922d-f7050ec2c177",
+      "userId": "a536f66f-04f7-4547-b0c9-77d1d9ec7150",
+      "productId": "b2629e5c-4340-4092-8ee1-283b28e603be",
+      "createdAt": "2026-06-16T15:30:15.854Z"
+    },
+    {
+      "id": "c183fffc-0670-43a0-b71e-e0580d9ea4d6",
+      "userId": "a536f66f-04f7-4547-b0c9-77d1d9ec7150",
+      "productId": "39353dd8-3819-45db-9923-fceadf50dc88",
+      "createdAt": "2026-06-16T15:30:15.854Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "c3efe494-4d02-48db-bb85-851ea729e3f2",
+      "userId": "a536f66f-04f7-4547-b0c9-77d1d9ec7150",
+      "orderId": "06aeacab-d8ce-47f6-bd35-1c7c55bcad4f",
+      "amount": 129.99,
+      "currency": "USD",
+      "paymentMethod": "card",
+      "status": "completed",
+      "transactionId": "TXN-1781623815854-XYZ789",
+      "createdAt": "2026-06-09T15:30:15.854Z",
+      "completedAt": "2026-06-09T15:30:15.854Z",
+      "updatedAt": "2026-06-09T15:30:15.854Z"
+    },
+    {
+      "id": "7fbc27bb-a1fe-405b-9871-04c26ad3b21d",
+      "userId": "a536f66f-04f7-4547-b0c9-77d1d9ec7150",
+      "orderId": "b2250b55-0950-43d1-acbf-db682cc9504f",
+      "amount": 69.99,
+      "currency": "USD",
+      "paymentMethod": "card",
+      "status": "completed",
+      "transactionId": "TXN-1781623815854-ABC123",
+      "createdAt": "2026-06-13T15:30:15.854Z",
+      "completedAt": "2026-06-13T15:30:15.854Z",
+      "updatedAt": "2026-06-13T15:30:15.854Z"
+    }
+  ]
+}

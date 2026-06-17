@@ -1,8 +1,7 @@
 import { Component, ChangeDetectionStrategy, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../services/user.service';
-import { MockDataService } from '../../services/mock-data.service';
-import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-favorites',
@@ -136,7 +135,7 @@ import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FavoritesComponent implements OnInit {
-  private mockData = inject(MockDataService);
+  private api = inject(ApiService);
   private userService = inject(UserService);
 
   favoriteProducts = signal<any[]>([]);
@@ -149,25 +148,29 @@ export class FavoritesComponent implements OnInit {
     const user = this.userService.currentUser();
     if (!user) return;
 
-    this.mockData.getFavorites(user.id).pipe(
-      switchMap(favs => {
-        if (favs.length === 0) return of([]);
-        const obs = favs.map(f => 
-          this.mockData.getProductById(f.productId).pipe(
-            map(p => ({ ...p, favId: f.id })),
-            catchError(() => of(null))
-          )
-        );
-        return forkJoin(obs);
-      })
-    ).subscribe(data => {
-      this.favoriteProducts.set(data.filter(p => p !== null));
+    this.api.getUserFavorites(user.id).subscribe({
+      next: (response) => {
+        // API returns favorites with product details already populated
+        const favorites = response.favorites || response;
+        this.favoriteProducts.set(favorites.map((fav: any) => ({
+          ...fav.product,
+          favId: fav.id
+        })));
+      },
+      error: (err) => {
+        console.error('Error loading favorites:', err);
+      }
     });
   }
 
   removeFavorite(favId: string) {
-    this.mockData.removeFavorite(favId).subscribe(() => {
-      this.favoriteProducts.update(prev => prev.filter(p => p.favId !== favId));
+    this.api.removeFavorite(favId).subscribe({
+      next: () => {
+        this.favoriteProducts.update(prev => prev.filter(p => p.favId !== favId));
+      },
+      error: (err) => {
+        console.error('Error removing favorite:', err);
+      }
     });
   }
 }

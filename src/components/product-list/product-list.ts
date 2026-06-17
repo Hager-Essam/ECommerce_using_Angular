@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core'; 
 import { CommonModule } from '@angular/common'; 
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ProductCardComponent } from '../product-card/product-card';
 import { StaticData } from '../../services/product'; 
 import { UserService } from '../../services/user.service';
@@ -10,7 +11,7 @@ import { ToastService } from '../../services/toast.service';
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ProductCardComponent],
+  imports: [CommonModule, FormsModule, ProductCardComponent, RouterLink],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
   changeDetection: ChangeDetectionStrategy.OnPush, 
@@ -26,6 +27,12 @@ export class ProductList implements OnInit {
   private userService = inject(UserService);
   private http = inject(HttpClient);
   private toastService = inject(ToastService);
+
+  // Check if user is seller or admin
+  isSellerOrAdmin = computed(() => {
+    const user = this.userService.currentUser();
+    return user && (user.role === 'seller' || user.role === 'admin');
+  });
 
   ngOnInit(): void {
     this.productService.getAllPrds().subscribe({

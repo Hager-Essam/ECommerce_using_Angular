@@ -1,9 +1,8 @@
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { StaticData } from '../../services/product';
 import { UserService } from '../../services/user.service';
-import { MockDataService } from '../../services/mock-data.service';
+import { ApiService } from '../../services/api.service';
 import { ToastService } from '../../services/toast.service';
 import { CartService, CartItem } from '../../services/cart.service';
 import { forkJoin } from 'rxjs';
@@ -141,9 +140,8 @@ import { forkJoin } from 'rxjs';
 })
 export class CheckoutComponent {
   private router = inject(Router);
-  private productService = inject(StaticData);
+  private api = inject(ApiService);
   private userService = inject(UserService);
-  private mockData = inject(MockDataService);
   private toastService = inject(ToastService);
   private cartService = inject(CartService);
 
@@ -164,55 +162,47 @@ export class CheckoutComponent {
     const items = this.cartItems();
     const user = this.userService.currentUser();
 
-    if (items.length === 0 || !user) return;
+    if (items.length === 0 || !user) {
+      this.toastService.show('Please login to place an order', 'error');
+      return;
+    }
 
     this.isProcessing.set(true);
-    this.toastService.show('Processing your payment...', 'info');
+    this.toastService.show('Processing your order...', 'info');
 
-    // 1. Prepare parallel stock updates
-    const stockUpdates = items.map(item => {
-      const updatedProduct = { 
-        id: item.id, 
-        title: item.title, 
-        price: item.price, 
-        thumbnail: item.thumbnail,
-        stock: item.stock - item.quantity 
-      };
-      return this.productService.updateProductStock(item.id, updatedProduct);
-    });
-
-    // 2. Execute all updates then create order
-    forkJoin(stockUpdates).subscribe({
-      next: () => {
-        const orderId = 'ORD-' + Math.random().toString(36).substr(2, 9).toUpperCase();
-        const newOrder = {
-          id: orderId,
-          userId: user.id,
-          date: new Date().toISOString().split('T')[0],
-          totalAmount: this.totalPrice(),
-          status: 'Delivered',
-          items: items.map(i => ({
-            productId: i.id,
-            title: i.title,
-            price: i.price,
-            quantity: i.quantity
-          }))
-        };
-
-        this.mockData.createOrder(newOrder).subscribe({
-          next: () => {
-            this.cartService.clearCart();
-            this.toastService.show('Great news! Your order is on its way.', 'success');
-            this.router.navigate(['/order-success'], { queryParams: { orderId } });
-          },
-          error: () => {
-            this.toastService.show('Stock updated but order record failed.', 'warning');
-            this.isProcessing.set(false);
-          }
-        });
+    // Create order with the backend API
+    const orderData = {
+      items: items.map(item => ({
+        productId: item.id,
+        title: item.title,
+        price: item.price,
+        quantity: item.quantity
+      })),
+      totalAmount: this.totalPrice(),
+      shippingAddress: {
+        street: user.address || '123 Main St',
+        city: 'New York',
+        state: 'NY',
+        zip: '10001',
+        country: 'USA'
       },
-      error: () => {
-        this.toastService.show('One or more items are no longer available.', 'error');
+      paymentMethod: 'card'
+    };
+
+    this.api.createOrder(orderData).subscribe({
+      next: (response) => {
+        const order = response.order || response;
+        this.cartService.clearCart();
+        this.toastService.show('Order placed successfully!', 'success');
+        this.router.navigate(['/order-success'], { queryParams: { orderId: order.id } });
+        this.isProcessing.set(false);
+      },
+      error: (err) => {
+        console.error('Order creation error:', err);
+        this.toastService.show(
+          err.error?.error || 'Failed to create order. Please try again.',
+          'error'
+        );
         this.isProcessing.set(false);
       }
     });

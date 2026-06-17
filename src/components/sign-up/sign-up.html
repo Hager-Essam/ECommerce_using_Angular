@@ -41,6 +41,26 @@
         }
       </div>
 
+      <div class="form-group">
+        <label for="role">Account Type:</label>
+        <select id="role" formControlName="role" class="custom-input">
+          <option value="">Select Account Type</option>
+          <option value="customer">Customer - Browse and purchase products</option>
+          <option value="seller">Seller - Sell your own products</option>
+          <option value="admin">Admin - Manage the entire platform</option>
+        </select>
+        @if (role?.touched && role?.invalid) {
+          <small class="error-msg">Please select an account type!</small>
+        }
+        @if (role?.value) {
+          <small class="info-msg">
+            @if (role?.value === 'customer') { ✓ You can browse products, place orders, and manage favorites }
+            @if (role?.value === 'seller') { ✓ You can add and manage your own products + all customer features }
+            @if (role?.value === 'admin') { ✓ You have full access to manage products, orders, and users }
+          </small>
+        }
+      </div>
+
       <div formGroupName="address" class="sub-group">
         <h4>Address Details</h4>
         

@@ -1,46 +1,64 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { MockDataService } from './mock-data.service';
+import { map } from 'rxjs/operators';
+import { ApiService } from './api.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StaticData {
   
-  constructor(private mockData: MockDataService) {}
+  constructor(private api: ApiService) {}
 
   
   getAllPrds(): Observable<any[]> {
-    return this.mockData.getAllProducts();
+    return this.api.getProducts().pipe(
+      map(response => response.products || response)
+    );
   }
 
   
   getPrdByid(id: string | number): Observable<any> {
-    return this.mockData.getProductById(id);
+    return this.api.getProductById(id.toString()).pipe(
+      map(response => response.product || response)
+    );
   }
 
 
   deletePrdByid(pid: string | number): Observable<void> {
-    return this.mockData.deleteProduct(pid);
+    return this.api.deleteProduct(pid.toString()).pipe(
+      map(() => undefined)
+    );
   }
 
 
   filteredPrds(catName: string): Observable<any[]> {
-    return this.mockData.getProductsByCategory(catName);
+    if (catName === 'all' || catName === '') {
+      return this.getAllPrds();
+    }
+    return this.api.getProductsByCategory(catName).pipe(
+      map(response => response.products || response)
+    );
   }
 
  
   createPrd(prd: any): Observable<any> {
     prd.quantity = 0;
-    return this.mockData.createProduct(prd);
+    return this.api.createProduct(prd).pipe(
+      map(response => response.product || response)
+    );
   }
 
  
   editPrd(id: string | number, prdd: any): Observable<any> {
-    return this.mockData.updateProduct(id, prdd);
+    return this.api.updateProduct(id.toString(), prdd).pipe(
+      map(response => response.product || response)
+    );
   }
 
   updateProductStock(id: number | string, updatedProduct: any): Observable<any> {
-    return this.mockData.updateProduct(id, updatedProduct);
+    return this.api.updateProduct(id.toString(), updatedProduct).pipe(
+      map(response => response.product || response)
+    );
   }
 }
